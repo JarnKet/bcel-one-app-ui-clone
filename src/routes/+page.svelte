@@ -1,5 +1,6 @@
 <script lang="ts">
 	import bcelOneLogo from '$lib/assets/bcel-one-logo.png';
+	import {goto} from "$app/navigation"
 
 	let collapseCalendar = $state(true);
 	let enteredPassword = $state(false);
@@ -18,6 +19,7 @@
 
 	// Get day names in Lao (Sun, Mon, Tue, Wed, Thu, Fri, Sat)
 	const dayNames = ['ອາ', 'ຈ', 'ອ', 'ພ', 'ພຫ', 'ສ', 'ສ'];
+
 
 	function getCalendarDays(year: number, month: number) {
 		const firstDay = new Date(year, month, 1);
@@ -260,7 +262,7 @@
 		{/if}
 
 		<div class="flex items-center gap-4 justify-between w-full">
-			<button class="cursor-pointer p-3 bg-red-500 font-bold text-white rounded-xl w-full text-sm">
+			<button onclick={()=> goto("/main")} class="cursor-pointer p-3 bg-red-500 font-bold text-white rounded-xl w-full text-sm">
 				ເຂົ້າດວ້ຍ
 			</button>
 			<button onclick={() => {
